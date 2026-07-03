@@ -21,7 +21,7 @@ docker compose up -d postgres
 alembic upgrade head
 
 # 3. Seed an admin (writes to DB, prints a JWT)
-python -m cli.main g user admin@example.com secret123 --role admin
+python -m cli.main g user admin2@mail.com secret123 --role admin
 
 # 4. Run — Swagger UI at http://localhost:3000/docs
 uvicorn app.main:app --reload --port 3000
