@@ -1,0 +1,25 @@
+"""$pascal controller.
+
+Extends the base controller with a custom `status` handler. Controllers only
+parse/validate/delegate/respond — no business logic.
+"""
+
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.dtos.$snake import ${pascal}DTO, ${pascal}Status, ${pascal}StatusDTO
+from app.framework import Controller
+from app.lib.requester import Requester
+from app.lib.response import ServerResponse
+from app.messages import Messages
+from app.services.$snake import ${pascal}Service, ${camel}_service
+
+
+class ${pascal}Controller(Controller[${pascal}DTO, ${pascal}Service]):
+    async def status(self, session: AsyncSession, requester: Requester, id: str, body: dict) -> dict:
+        data = self.validate_dto(${pascal}StatusDTO, body)
+        result = await self.service.status(session, id, int(data.status), requester)
+        action = ${pascal}Status.action(int(data.status))
+        return ServerResponse.success(self._msg(Messages.STATUS, action=action), result)
+
+
+${camel}_controller = ${pascal}Controller(${camel}_service, ${pascal}DTO)

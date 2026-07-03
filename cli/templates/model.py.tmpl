@@ -1,0 +1,18 @@
+"""$pascal model.
+
+Declare real, indexable columns here. Extra loose fields sent by the client are
+stored in the inherited JSONB `data` column. Keep the schema lean.
+"""
+
+from sqlalchemy import Integer, String
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.framework.model import BaseModel
+
+
+class $pascal(BaseModel):
+    __tablename__ = "$plural"
+
+    name: Mapped[str] = mapped_column(String(255), index=True)
+    status: Mapped[int] = mapped_column(Integer, default=1, index=True)
+    # add more real columns here when you need them indexed/queryable

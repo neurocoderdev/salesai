@@ -1,0 +1,68 @@
+# Env #
+#######
+.env
+.env.local
+.env.*.local
+.env.docker
+.env.test
+.env.backup
+
+# Python #
+##########
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Python tooling #
+##################
+.python-version
+*.egg
+pip-wheel-metadata/
+
+# Local databases (SQLite used for local/tests; never commit db files) #
+#######################################################################
+*.db
+*.sqlite
+*.sqlite3
+
+# NOTE: Alembic migration scripts under alembic/versions/*.py MUST be
+# committed. They are plain .py files and are not ignored by any rule here.
+
+# Logs #
+########
+*.log
+logs/
+
+# OS generated files #
+######################
+.DS_Store
+.DS_Store?
+.AppleDouble
+.LSOverride
+Icon
+.Spotlight-V100
+.Trashes
+$RECYCLE.BIN/
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# IDE #
+#######
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+.history/
+.idea/*
